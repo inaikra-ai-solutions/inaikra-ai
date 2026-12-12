@@ -83,6 +83,33 @@
   border: 1px solid #9198aa;
 }
 .phone-capture img { border-radius: 2.02cqw }
+.gallery.tuition {
+  --stage: radial-gradient(ellipse at 24% 8%, #f0f7ff, transparent 64%),
+    linear-gradient(135deg, #cfebff, #a2b8ff 65%, #c4baff);
+}
+.tuition .showcase::before { aspect-ratio: 1.4 }
+.showcase .gallery-phone {
+  position: absolute;
+  z-index: 1;
+  width: 29%;
+  padding: .68cqw;
+  border-radius: 4cqw;
+  background: #10182f;
+  box-shadow: inset 0 0 0 .22cqw #53607c, 0 2.6cqw 5cqw #182d7140, 0 .45cqw 1cqw #11255836;
+  transition: transform .65s var(--ease), opacity .4s;
+}
+.gallery-phone img { width: 100%; height: auto; display: block; border-radius: 3.4cqw }
+.gallery-phone[data-position="center"] { z-index: 2; cursor: zoom-in }
+.gallery-phone[data-position="left"] { transform: translateX(-96%) rotate(-8deg) scale(.84) }
+.gallery-phone[data-position="right"] { transform: translateX(96%) rotate(8deg) scale(.84) }
+.gallery-phone[data-position="back"] { opacity: 0; transform: scale(.72); pointer-events: none }
+.tuition .expand-shot { z-index: 3 }
+.tuition .shot-picker img { width: 17px; aspect-ratio: 414 / 896; border-radius: 3px }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-phone[data-position="left"]:hover { transform: translate(-98%,-2%) rotate(-5deg) scale(.87) }
+  .gallery-phone[data-position="right"]:hover { transform: translate(98%,-2%) rotate(5deg) scale(.87) }
+  .gallery-phone[data-position="center"]:hover { transform: translateY(-1.5%) scale(1.02) }
+}
 .showcase[data-mobile="true"] .desktop-capture {
   transform: scale(.9);
   opacity: .28;
@@ -251,6 +278,11 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable }
   .gallery .view-gallery { align-self: start; justify-self: start }
 }
 @media (max-width: 660px) {
+  .tuition .showcase::before { aspect-ratio: 1.08 }
+  .showcase .gallery-phone { width: 36%; border-radius: 5cqw; padding: .9cqw }
+  .gallery-phone img { border-radius: 4.1cqw }
+  .tuition .gallery-phone[data-position="left"] { transform: translateX(-78%) rotate(-7deg) scale(.78) }
+  .tuition .gallery-phone[data-position="right"] { transform: translateX(78%) rotate(7deg) scale(.78) }
   .gallery .project-copy { display: block; padding: 22px }
   .gallery .project-copy h3 { font-size: 1.82rem; margin-block: 10px }
   .shot-story { margin-block: 16px }
@@ -269,6 +301,8 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable }
   .viewer-canvas { padding: 6px }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .gallery.ready .gallery-phone { animation: phone-entry .75s var(--ease) backwards }
+  .gallery.ready .gallery-phone[data-position="center"] { animation-delay: .08s }
   .gallery.ready .ripple { animation: unfold 1.4s var(--ease) both }
   .gallery.ready .desktop-capture img[aria-hidden="true"] { transition: opacity .32s ease-out .2s }
   .gallery.ready .desktop-capture img[aria-hidden="false"] { animation: screen-arrive .58s var(--ease) both }
@@ -290,6 +324,10 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable }
     }
     .gallery .phone-capture { --lift: 12%; --twist: 4deg }
   }
+}
+@keyframes phone-entry {
+  from { opacity: 0; translate: 0 12%; scale: .92 }
+  to { translate: 0 0; scale: 1 }
 }
 @keyframes float-in {
   from { translate: 0 var(--lift, 6%); rotate: var(--twist, -2deg) }

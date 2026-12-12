@@ -106,11 +106,29 @@ function Viewer({ project, index, move, onDismiss }) {
   );
 }
 
+function PhoneGallery({ screens, index, select, enlarge }) {
+  return screens.map((view, i) => {
+    const offset = (i - index + screens.length) % screens.length;
+    const position = offset === 0 ? "center" : offset === 1 ? "right"
+      : offset === screens.length - 1 ? "left" : "back";
+    return (
+      <button key={view.image} type="button" className="gallery-phone"
+        data-position={position} disabled={position === "back"}
+        aria-hidden={position === "back"}
+        aria-label={(i === index ? "Enlarge " : "Show ") + view.title}
+        onClick={() => i === index ? enlarge() : select(i)}>
+        <img src={src(view)} loading="lazy" alt={view.alt} width="414" height="896" />
+      </button>
+    );
+  });
+}
+
 export function Gallery({ project, visible }) {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const { screens } = project;
   const active = screens[index];
+  const phonesOnly = screens.every(view => view.mobile);
   const phone = screens.find(view => view.mobile);
   const desktop = active.mobile ? screens[0] : active;
 
@@ -124,18 +142,24 @@ export function Gallery({ project, visible }) {
       <div className="exhibit">
         <div className="showcase" data-mobile={!!active.mobile}>
           <div className="ripple" aria-hidden="true" />
-          <button type="button" className="desktop-capture" tabIndex={active.mobile ? -1 : 0}
-            aria-hidden={!!active.mobile}
-            aria-label={"Enlarge " + desktop.title} onClick={() => !active.mobile && setOpen(true)}>
-            {screens.filter(view => !view.mobile).map(view => (
-              <img key={view.image} src={src(view)} loading="lazy" alt={view.alt}
-                aria-hidden={view !== desktop} width="1440" height="961" />
-            ))}
-          </button>
-          <button type="button" className="phone-capture"
-            aria-label={"Enlarge " + phone.title} onClick={() => { setIndex(screens.indexOf(phone)); setOpen(true); }}>
-            <img src={src(phone)} loading="lazy" alt={phone.alt} width="382" height="845" />
-          </button>
+          {phonesOnly ? (
+            <PhoneGallery screens={screens} index={index} select={setIndex} enlarge={() => setOpen(true)} />
+          ) : (
+            <>
+              <button type="button" className="desktop-capture" tabIndex={active.mobile ? -1 : 0}
+                aria-hidden={!!active.mobile}
+                aria-label={"Enlarge " + desktop.title} onClick={() => !active.mobile && setOpen(true)}>
+                {screens.filter(view => !view.mobile).map(view => (
+                  <img key={view.image} src={src(view)} loading="lazy" alt={view.alt}
+                    aria-hidden={view !== desktop} width="1440" height="961" />
+                ))}
+              </button>
+              <button type="button" className="phone-capture"
+                aria-label={"Enlarge " + phone.title} onClick={() => { setIndex(screens.indexOf(phone)); setOpen(true); }}>
+                <img src={src(phone)} loading="lazy" alt={phone.alt} width="382" height="845" />
+              </button>
+            </>
+          )}
           <button className="expand-shot" type="button" aria-label="Open screenshot gallery" onClick={() => setOpen(true)}>
             <Glyph name="expand" />
           </button>

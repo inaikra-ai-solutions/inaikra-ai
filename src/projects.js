@@ -1,32 +1,63 @@
 export const projects = [
   {
-    id: "tuition",
-    tab: "Tuition management",
-    title: "Tuition management",
+    id: "school",
+    tab: "School management",
+    title: "School management platform",
     category: "Education",
-    format: "React web app",
+    format: "Web application",
     summary:
-      "Tutors can take attendance, review homework and record marks in one place. Students can check their results and see what’s due before the next class.",
+      "The school office, teachers and students share one set of records. Each person sees the part of the school day they need to manage.",
     screens: [
       {
-        label: "Homework", title: "Homework review", image: "joy-tutor",
-        alt: "Tutor homework screen with due dates, student submissions and grading controls.",
-        caption: "Tutors can set a deadline, check submissions and grade each response from the same assignment.",
+        label: "Office", title: "School overview", image: "school-office",
+        alt: "Admin dashboard with enrolment totals, announcements, holidays and attendance.",
+        caption: "Office staff can check attendance and pending leave requests alongside school announcements and upcoming holidays.",
       },
       {
-        label: "Register", title: "Class attendance", image: "school-teacher",
-        alt: "Attendance register with class and student filters and daily attendance records.",
-        caption: "Tutors can filter the register by class or student and correct a record when someone arrives late.",
+        label: "Teacher", title: "Class attendance", image: "school-teacher",
+        alt: "Teacher attendance register with class and student filters and daily attendance records.",
+        caption: "Teachers can filter the register by class or student and correct a record when someone arrives late.",
       },
       {
-        label: "Results", title: "Exam results", image: "school-student",
+        label: "Student", title: "Exam results", image: "school-student",
         alt: "Student marks page showing subject scores, average grade and exam history.",
         caption: "Students can compare individual subject marks with their overall average and review each exam in detail.",
       },
       {
-        label: "Mobile", title: "Coursework on mobile", image: "joy-phone", mobile: true,
-        alt: "Student dashboard on a phone showing homework, attendance and marks.",
-        caption: "Students can check pending homework and open lesson notes on their phones between classes.",
+        label: "Mobile", title: "School overview on mobile", image: "school-phone", mobile: true,
+        alt: "Mobile admin dashboard with staff, student, class and subject totals.",
+        caption: "Away from the desk, administrators can check enrolment and read the latest notices on a phone.",
+      },
+    ],
+  },
+  {
+    id: "tuition",
+    tab: "Tuition management",
+    title: "Tuition management app",
+    category: "Education",
+    format: "React Native app",
+    summary:
+      "Tutors can see who’s coming to class, mark attendance and track monthly fees on their phone.",
+    screens: [
+      {
+        label: "Home", title: "A tutor’s day", image: "tuition-home", mobile: true,
+        alt: "Tuition dashboard with monthly collections, pending fees and today’s three classes.",
+        caption: "The home screen shows today’s timetable alongside the fees collected this month and the students who need a reminder.",
+      },
+      {
+        label: "Fees", title: "Monthly fees", image: "tuition-fees", mobile: true,
+        alt: "Fee overview with collected and outstanding amounts, class filters and individual balances.",
+        caption: "Filter by class or due date to see who paid in full, who paid part of the fee and how much is still due.",
+      },
+      {
+        label: "Classes", title: "Class schedule", image: "tuition-class", mobile: true,
+        alt: "Attendance screen grouping classes by schedule, with subjects, grades and lesson times.",
+        caption: "Today’s classes appear first. Tutors can open the register for a lesson directly from its schedule.",
+      },
+      {
+        label: "Register", title: "Taking attendance", image: "tuition-attendance", mobile: true,
+        alt: "Mathematics register with eight of ten students present and an attendance status beside each name.",
+        caption: "Mark everyone present, tap the names of students who are away and check the count before saving.",
       },
     ],
   },
