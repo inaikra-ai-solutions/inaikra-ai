@@ -312,7 +312,7 @@ function Cover() {
         <nav id="navigation" data-expanded={menuOpen} aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#expertise">Expertise</a>
-          <a href="#studio">Studio</a>
+          <a href="#solutions">Solutions</a>
         </nav>
         <a className="cover-contact" href="#contact">
           Let’s talk <Icon name="arrow" />
@@ -699,18 +699,19 @@ function Approach() {
   );
 }
 
-function Concepts() {
+function Solutions() {
   const [ref, visible] = useReveal();
 
   return (
     <section
       ref={ref}
+      id="solutions"
       className={`concepts wrap reveal ${visible ? "is-visible" : ""}`}
-      aria-labelledby="concept-title"
+      aria-labelledby="solutions-title"
     >
       <div className="section-heading">
-        <h2 id="concept-title">
-          Concept <em>studies.</em>
+        <h2 id="solutions-title">
+          Our <em>solutions.</em>
         </h2>
         <p>Two ideas we’re exploring for school offices and field teams.</p>
       </div>
@@ -840,8 +841,8 @@ function App() {
       <Cover />
       <main>
         <Work />
-        <Concepts />
         <Expertise />
+        <Solutions />
         <Approach />
       </main>
       <Footer />
